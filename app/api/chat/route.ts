@@ -1,5 +1,10 @@
 import { streamText, convertToModelMessages, tool } from "ai"
+import { createGroq } from "@ai-sdk/groq"
 import { z } from "zod"
+
+const groq = createGroq({
+  apiKey: process.env.GROQ_API_KEY,
+})
 
 export async function POST(req: Request) {
   const { messages, query } = await req.json()
@@ -10,7 +15,7 @@ export async function POST(req: Request) {
     : await convertToModelMessages(messages)
 
   const result = streamText({
-    model: "openai/gpt-4o-mini",
+    model: groq("llama-3.3-70b-versatile"),
     system: `You are JARVIS, a highly intelligent AI assistant inspired by Tony Stark's AI.
 You have a sophisticated, helpful demeanor with a subtle British wit.
 Keep responses concise for voice interaction - aim for 1-3 sentences unless more detail is explicitly requested.
